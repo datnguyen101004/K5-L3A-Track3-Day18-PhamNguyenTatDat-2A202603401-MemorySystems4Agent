@@ -86,7 +86,7 @@ Ollama local không phát sinh phí API trong demo, nhưng tốn tài nguyên m�
 | C7 — Chỉ số | 10/10 | Hai bảng đủ sáu chỉ số; công thức và giới hạn phép đo được ghi rõ. |
 | C8 — Giao thức benchmark | 10/10 | Recall ngay sau mỗi hội thoại, thread riêng, state sạch; chạy lại khớp log. |
 | C9 — Test cá nhân | 5/5 | Bốn test bắt buộc có assertion kiểm tra hành vi và đều pass. |
-| C10 — Báo cáo và bằng chứng | 8/10 | Đủ log và phân tích; phần trải nghiệm tự kiểm chứng của học viên còn cần bổ sung. |
+| C10 — Báo cáo và bằng chứng | 8/10 | Đủ log và phân tích; học viên xem code và kết quả, còn các lượt chạy trong log do AI hỗ trợ thực hiện. |
 | **Phần bắt buộc** | **96/100** | |
 | B1 — Ngưỡng tin cậy | 3/3 | Có đối chứng ngưỡng 0,4 và 0,7. |
 | B2 — Memory decay | 3/3 | Có đối chứng bật/tắt, kiểm tra đúng lượt hết hạn và qua lần tạo lại agent. |
@@ -96,4 +96,6 @@ Ollama local không phát sinh phí API trong demo, nhưng tốn tài nguyên m�
 ## AI, tài liệu tham khảo và khó khăn
 
 - AI hỗ trợ triển khai code CP1–CP4, viết test CP5 và bonus, chạy kiểm tra, lưu log và soạn phần mô tả kỹ thuật từ kết quả thật. Nguồn tham khảo: [hợp đồng phép đo](../../docs/contracts.md), [checkpoint](../../docs/CHECKPOINTS.md) và scaffold trong `lab/src/`.
-- Phần học viên tự bổ sung trước khi nộp: cách tự kiểm chứng, một khó khăn hoặc lỗi thực sự gặp, bằng chứng sửa lỗi và một quyết định thiết kế có thể tự giải thích.
+- Kiểm chứng: học viên đã xem code và quan sát kết quả. Các lượt chạy do AI hỗ trợ: `python lab/tools/test_lab.py -q` pass 53/53, `check_frozen.py` xác nhận 39/39 file khóa, và benchmark chạy lại khớp [log đã lưu](../../lab/results/benchmark.txt).
+- Khó khăn ghi nhận khi triển khai bonus: máy có Ollama và model local nhưng endpoint mặc định không nhận kết nối lúc kiểm tra. Cách xử lý là khởi động một tiến trình Ollama riêng trên cổng loopback khác, dùng môi trường Python riêng có `langchain-ollama`, rồi cấu hình agent trỏ vào endpoint đó. [Log live](../../lab/results/bonus-live.txt) ghi nhận cả hai chế độ trả đúng nơi ở mới sau khi tạo lại agent.
+- Quyết định thiết kế: chỉ cho sở thích và phong cách trả lời hết hạn, không áp decay cho tên hay nơi ở. Khi bật decay, Advanced không lấy lại sở thích đã hết hạn từ lịch sử cũ trong chế độ offline; nếu cho phép, cơ chế fallback sẽ làm mất tác dụng của hết hạn. Đổi lại, sở thích còn đúng có thể bị quên nếu người dùng không nhắc lại.
