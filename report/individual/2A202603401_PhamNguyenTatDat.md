@@ -71,7 +71,27 @@ python lab/src/benchmark.py --live-demo
 
 Ollama local không phát sinh phí API trong demo, nhưng tốn tài nguyên máy. Với provider từ xa, hồ sơ, summary và tin nhắn có thể được gửi ra ngoài và phát sinh phí; prompt cũng không bảo đảm model luôn tuân thủ chỉ dẫn. Không gửi hồ sơ thật vào demo. Benchmark bắt buộc vẫn ép offline, không cần SDK live hay API key.
 
-Tự đối chiếu C1–C10 trên 100 điểm và B1–B3 trên 10 điểm **riêng** theo [rubric](../../docs/RUBRIC.md); số test pass không thay cho điểm.
+### Tự đánh giá theo rubric
+
+Điểm ước lượng dựa trên code và log đã chạy, không phải điểm chấm chính thức.
+
+| Tiêu chí | Tự chấm | Bằng chứng hoặc giới hạn |
+|---|---:|---|
+| C1 — Estimator | 5/5 | Hai agent dùng chung estimator; chuỗi trắng trả 0. |
+| C2 — Hồ sơ | 10/10 | Đọc lại từ đĩa, sửa đúng lần xuất hiện đầu, tách user và kiểm tra đường dẫn. |
+| C3 — Compact | 15/15 | Nén lặp vẫn giữ dữ kiện và tin gần nhất; Stress giảm khoảng 60% token prompt. |
+| C4 — Baseline | 10/10 | Nhớ trong thread, quên ở thread mới, không tạo hồ sơ; kiểm tra hai bộ đếm. |
+| C5 — Persistent recall | 15/15 | Advanced đọc hồ sơ sau khi tạo lại instance; prompt tính cả hồ sơ và lịch sử đã nén. |
+| C6 — Correction và nhiễu | 8/10 | Các ca đính chính, nhiễu và tách user đã kiểm tra đều pass; quy tắc theo mẫu câu còn có thể bỏ sót cách diễn đạt khác. |
+| C7 — Chỉ số | 10/10 | Hai bảng đủ sáu chỉ số; công thức và giới hạn phép đo được ghi rõ. |
+| C8 — Giao thức benchmark | 10/10 | Recall ngay sau mỗi hội thoại, thread riêng, state sạch; chạy lại khớp log. |
+| C9 — Test cá nhân | 5/5 | Bốn test bắt buộc có assertion kiểm tra hành vi và đều pass. |
+| C10 — Báo cáo và bằng chứng | 8/10 | Đủ log và phân tích; phần trải nghiệm tự kiểm chứng của học viên còn cần bổ sung. |
+| **Phần bắt buộc** | **96/100** | |
+| B1 — Ngưỡng tin cậy | 3/3 | Có đối chứng ngưỡng 0,4 và 0,7. |
+| B2 — Memory decay | 3/3 | Có đối chứng bật/tắt, kiểm tra đúng lượt hết hạn và qua lần tạo lại agent. |
+| B3 — Live mode | 4/4 | Có log Ollama thật, so với offline và giải thích chi phí, rủi ro. |
+| **Bonus** | **10/10** | Chấm riêng, không bù điểm phần bắt buộc. |
 
 ## AI, tài liệu tham khảo và khó khăn
 
