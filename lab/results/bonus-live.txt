@@ -1,0 +1,4 @@
+| Mode | Recall | Estimated prompt tokens | Elapsed seconds |
+|---|---:|---:|---:|
+| Offline | 1 | 50 | 0.044 |
+| Live (ollama) | 1 | 299 | 23.653 |

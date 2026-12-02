@@ -1,0 +1,6 @@
+..                                                                       [100%]
+=================================== PASSES ====================================
+=========================== short test summary info ===========================
+PASSED lab/tests/student/test_bonus_memory.py::test_confidence_threshold_controls_persistent_recall
+PASSED lab/tests/student/test_bonus_memory.py::test_decay_boundary_persists_and_never_expires_identity
+2 passed in 0.25s
